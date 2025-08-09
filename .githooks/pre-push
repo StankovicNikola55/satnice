@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -e
+if git diff --cached --name-only | grep -E '(^|/)(dist-electron|public/updates|node_modules)(/|$)'; then
+  echo "❌ You are trying to push build/ignored content. Unstage and try again."
+  exit 1
+fi
+large_files=$(git ls-files -s | awk '{print $4}' | xargs -I{} sh -c '[ -f "{}" ] && [ $(wc -c < "{}") -gt 52428800 ] && echo "{}"')
+if [ -n "$large_files" ]; then
+  echo "❌ Large files detected (>50MB):"
+  echo "$large_files"
+  exit 1
+fi
+exit 0

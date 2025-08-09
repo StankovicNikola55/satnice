@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+set -e
+MAX_SIZE=$((10*1024*1024))
+BLOCKED_EXT_REGEX='\.(exe|blockmap|7z|zip|dmg|AppImage|msi|pdb|map)$'
+BLOCKED_PATH_REGEX='(^|/)(dist-electron|public/updates|node_modules)(/|$)'
+
+git diff --cached --name-only -z | while IFS= read -r -d '' file; do
+  [ ! -f "$file" ] && continue
+  if [[ "$file" =~ $BLOCKED_PATH_REGEX ]]; then
+    echo "❌ Blocked path in commit: $file"
+    exit 1
+  fi
+  if [[ "$file" =~ $BLOCKED_EXT_REGEX ]]; then
+    echo "❌ Blocked file type in commit: $file"
+    exit 1
+  fi
+  size=$(wc -c <"$file")
+  if [ "$size" -gt "$MAX_SIZE" ]; then
+    echo "❌ File too large (>10MB): $file ($size bytes)"
+    exit 1
+  fi
+done
+exit 0

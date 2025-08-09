@@ -1,0 +1,50 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Builds
+dist/
+dist-electron/
+public/updates/
+
+# Dependencies
+node_modules/
+
+# Binaries & artifacts
+*.exe
+*.bin
+*.blockmap
+*.7z
+*.zip
+*.dmg
+*.AppImage
+*.msi
+*.asar
+*.pdb
+*.map
+*.log
+
+# Tools/IDE caches
+.vscode/
+.cache/

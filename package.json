@@ -1,0 +1,139 @@
+{
+  "name": "satnice_kaca_react",
+  "private": true,
+  "version": "0.0.14",
+  "description": "React + Firebase desktop app for tracking work hours",
+  "author": "Nikola",
+  "main": "electron/electron.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "eslint .",
+    "preview": "vite preview",
+    "start": "concurrently -k \"cross-env BROWSER=none vite\" \"wait-on http://localhost:5173 && cross-env VITE_DEV_SERVER_URL=http://localhost:5173 electron .\"",
+    "electron": "cross-env VITE_DEV_SERVER_URL=http://localhost:5173 electron .",
+    "electron-dev": "concurrently \"npm run dev\" \"wait-on http://localhost:5173 && electron .\"",
+    "electron-pack": "npm run build && electron-builder",
+    "dist": "electron-builder --win nsis --publish never && node scripts/post-build.js",
+    "dist-win": "npm run build && electron-builder --win --publish=never && node scripts/post-build.js",
+    "post-build": "node scripts/post-build.js",
+    "deploy": "npm version patch && npm run dist && firebase deploy",
+    "build:win": "electron-builder --win",
+    "postbuild:win": "node -e \"console.log('postbuild:win (noop)')\"",
+    "deploy:updates": "npm run build && electron-builder --win -p always",
+    "release:patch": "npm version patch && git push --no-verify && git push --tags --no-verify && electron-builder --win --publish=always",
+    "release:minor": "npm version minor && git push --no-verify && git push --tags --no-verify && electron-builder --win --publish=always",
+    "release:major": "npm version major && git push --no-verify && git push --tags --no-verify && electron-builder --win --publish=always"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "^5.2.1",
+    "@radix-ui/react-dialog": "^1.1.14",
+    "@radix-ui/react-label": "^2.1.7",
+    "@radix-ui/react-navigation-menu": "^1.2.13",
+    "@radix-ui/react-slot": "^1.2.3",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "cross-env": "^10.0.0",
+    "date-fns": "^4.1.0",
+    "electron-is-dev": "^3.0.1",
+    "electron-log": "^5.4.2",
+    "electron-updater": "^6.6.2",
+    "file-saver": "^2.0.5",
+    "firebase": "^12.0.0",
+    "framer-motion": "^12.23.12",
+    "glob": "^11.0.3",
+    "jspdf": "^3.0.1",
+    "jspdf-autotable": "^5.0.2",
+    "lucide-react": "^0.535.0",
+    "next-themes": "^0.4.6",
+    "papaparse": "^5.5.3",
+    "react": "^19.1.0",
+    "react-calendar-heatmap": "^1.10.0",
+    "react-dom": "^19.1.0",
+    "react-hook-form": "^7.61.1",
+    "react-router-dom": "^7.7.1",
+    "react-tsparticles": "^2.12.2",
+    "recharts": "^3.1.0",
+    "tailwind-merge": "^3.3.1",
+    "tailwind-variants": "^2.1.0",
+    "tailwindcss-animate": "^1.0.7",
+    "tsparticles": "^3.9.0",
+    "xlsx": "^0.18.5",
+    "zod": "^4.0.14"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.30.1",
+    "@types/react": "^19.1.8",
+    "@types/react-dom": "^19.1.6",
+    "@vitejs/plugin-react": "^4.6.0",
+    "autoprefixer": "^10.4.21",
+    "concurrently": "^9.2.0",
+    "electron": "^37.2.6",
+    "electron-builder": "^26.0.12",
+    "eslint": "^9.30.1",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-refresh": "^0.4.20",
+    "globals": "^16.3.0",
+    "js-yaml": "^4.1.0",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^3.4.1",
+    "vite": "^7.0.4",
+    "wait-on": "^8.0.4"
+  },
+  "build": {
+    "appId": "com.promel.satnice",
+    "productName": "Satnice",
+    "copyright": "Copyright © 2025",
+    "directories": {
+      "output": "dist-electron",
+      "buildResources": "buildResources"
+    },
+    "asar": true,
+    "files": [
+      "dist/**",
+      "electron/**",
+      "!/*.map",
+      "!/.log",
+      "!/test?(s)/",
+      "!**/.md",
+      "!/.vscode/",
+      "!/.cache/",
+      "!scripts/",
+      "!build/"
+    ],
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "StankovicNikola55",
+        "repo": "satnice",
+        "private": true
+      }
+    ],
+    "win": {
+      "icon": "public/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "Satnice-${version}-Setup.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "deleteAppDataOnUninstall": false,
+      "installerIcon": "public/icon.ico",
+      "uninstallerIcon": "public/icon.ico",
+      "installerHeaderIcon": "public/icon.ico",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Satnice",
+      "differentialPackage": true,
+      "compression": "maximum"
+    }
+  }
+}
